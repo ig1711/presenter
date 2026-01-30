@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote</title>
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    color-scheme: dark light;
+}
+
+button {
+    background: none;
+    border: 1px solid rgb(107, 107, 107);
+    padding: 1rem 2rem;
+}
+
+#lbtn, #rbtn {
+    padding: 6rem 4rem;
+    font-size: xx-large;
+}
+
+button:active {
+    background-color: rgb(94, 94, 94);
+}
+
+.container {
+    display: grid;
+    place-items: center;
+    gap: 0.5rem;
+}
+
+#one {
+    height: 90vh;
+    grid-template-rows: 1fr 3fr;
+}
+
+.hori {
+    grid-auto-flow: column;
+}
+
+</style>
+<body>
+    <div id="one" class="container">
+        <div class="container hori">
+            <button id="escbtn">ESC</button>
+            <button id="hbtn">Home</button>
+            <button id="endbtn">End</button>
+        </div>
+        <div class="container hori">
+            <button id="lbtn">⇦</button>
+            <button id="rbtn">⇨</button>
+        </div>
+    </div>
+</body>
+</html>
+<script type="module">
+const lbtn = document.querySelector('#lbtn')
+const rbtn = document.querySelector('#rbtn')
+const escbtn = document.querySelector('#escbtn')
+const hbtn = document.querySelector('#hbtn')
+const endbtn = document.querySelector('#endbtn')
+
+async function sendEvent(event) {
+    const res = await fetch('/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ ev: event }),
+    });
+
+    const data = await res.json();
+
+    console.log(data);
+}
+
+lbtn.addEventListener('click', () => sendEvent(-1))
+rbtn.addEventListener('click', () => sendEvent(1))
+escbtn.addEventListener('click', () => sendEvent(0))
+hbtn.addEventListener('click', () => sendEvent(-2))
+endbtn.addEventListener('click', () => sendEvent(2))
+
+</script>
